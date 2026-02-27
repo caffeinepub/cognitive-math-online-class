@@ -7,6 +7,7 @@ import {
   BookOpen, Brain, Users, Star, CheckCircle, Clock, Award,
   ArrowRight, GraduationCap, Target, Lightbulb, Heart
 } from 'lucide-react';
+import { useSiteContent } from '../hooks/useSiteContent';
 
 const features = [
   {
@@ -47,43 +48,17 @@ const features = [
   {
     icon: Clock,
     title: 'Flexible Scheduling',
-    description: 'Morning and evening sessions available in IST to fit every family\'s schedule.',
+    description: "Morning and evening sessions available in IST to fit every family's schedule.",
     color: 'text-amber-600',
     bg: 'bg-amber-50',
   },
 ];
 
-const courses = [
-  { grade: 'Grade 5–8', subject: 'Foundation Maths', boards: 'CBSE / ICSE / Matric', icon: '📐' },
-  { grade: 'Grade 9–10', subject: 'Secondary Maths', boards: 'CBSE / ICSE / Matric', icon: '📊' },
-  { grade: 'Grade 11–12', subject: 'Advanced Maths', boards: 'CBSE / ICSE', icon: '∫' },
-  { grade: 'Grade 5–8', subject: 'Olympiad Prep', boards: 'IMO / NSO', icon: '🏆' },
-  { grade: 'Grade 5–8', subject: 'Reading Practice', boards: 'All Boards', icon: '📚' },
-  { grade: 'All Grades', subject: 'One-on-One Classes', boards: 'Flexible Timing', icon: '👤' },
-];
-
-const testimonials = [
-  {
-    name: 'Priya Sharma',
-    role: 'Parent of Grade 8 Student',
-    text: 'My daughter\'s math scores improved dramatically. The teacher explains concepts so clearly!',
-    rating: 5,
-  },
-  {
-    name: 'Rahul Verma',
-    role: 'Grade 10 Student',
-    text: 'I used to fear math. Now I actually enjoy solving problems. The cognitive approach really works.',
-    rating: 5,
-  },
-  {
-    name: 'Anita Patel',
-    role: 'Parent of Grade 6 Student',
-    text: 'Excellent teaching methodology. My son went from failing to scoring 90+ in just 3 months.',
-    rating: 5,
-  },
-];
+const qualificationIcons = [Award, BookOpen, Users, Target, Brain];
 
 export default function HomePage() {
+  const content = useSiteContent();
+
   return (
     <div className="animate-fade-in">
       {/* Hero Section */}
@@ -91,20 +66,20 @@ export default function HomePage() {
         <div className="absolute inset-0 opacity-10">
           <img
             src="/assets/generated/hero-banner.dim_1400x500.png"
-            alt=""
+            alt="Hero banner"
             className="w-full h-full object-cover"
           />
         </div>
         {/* Math symbols decoration */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {['∑', '∫', 'π', '√', '∞', '÷', '×', '≈'].map((sym, i) => (
+          {['∑', '∫', 'π', '√', '∞', '÷', '×', '≈'].map((sym) => (
             <span
-              key={i}
+              key={sym}
               className="absolute text-white/5 font-display font-bold select-none"
               style={{
-                fontSize: `${3 + (i % 4)}rem`,
-                top: `${10 + (i * 11) % 80}%`,
-                left: `${5 + (i * 13) % 90}%`,
+                fontSize: `${3 + (['∑', '∫', 'π', '√', '∞', '÷', '×', '≈'].indexOf(sym) % 4)}rem`,
+                top: `${10 + (['∑', '∫', 'π', '√', '∞', '÷', '×', '≈'].indexOf(sym) * 11) % 80}%`,
+                left: `${5 + (['∑', '∫', 'π', '√', '∞', '÷', '×', '≈'].indexOf(sym) * 13) % 90}%`,
               }}
             >
               {sym}
@@ -118,20 +93,19 @@ export default function HomePage() {
               🎓 Online Math Classes for Grades 5–12
             </Badge>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-              COGNITIVE MATH
-              <span className="block text-amber-400">ONLINE CLASS</span>
+              {content.heroHeadline}
+              <span className="block text-amber-400">{content.heroSubheadline}</span>
             </h1>
             <p className="text-xl md:text-2xl text-teal-100 font-light mb-4 italic">
-              "Strengthening Math Through Cognitive Learning"
+              "{content.heroTagline}"
             </p>
             <p className="text-teal-200 text-lg mb-10 max-w-2xl leading-relaxed">
-              Expert math tutoring with a focus on deep understanding, concept clarity, and individual attention.
-              CBSE, ICSE & Matric boards. Morning & Evening sessions available.
+              {content.heroDescription}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link to="/demo">
                 <Button size="lg" className="bg-amber-500 hover:bg-amber-600 text-white border-0 text-base px-8 py-6 rounded-xl shadow-lg">
-                  Book Free 1-Day Demo
+                  {content.heroCtaLabel}
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
@@ -146,7 +120,7 @@ export default function HomePage() {
 
         {/* Wave divider */}
         <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+          <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full" aria-hidden="true">
             <path d="M0 60L1440 60L1440 20C1200 60 960 0 720 20C480 40 240 0 0 20L0 60Z" fill="oklch(0.98 0.005 200)" />
           </svg>
         </div>
@@ -156,12 +130,7 @@ export default function HomePage() {
       <section className="bg-background py-8 border-b border-border">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {[
-              { value: '500+', label: 'Students Taught' },
-              { value: '8', label: 'Grade Levels' },
-              { value: '3', label: 'Boards Covered' },
-              { value: '95%', label: 'Score Improvement' },
-            ].map((stat) => (
+            {content.stats.map((stat) => (
               <div key={stat.label} className="space-y-1">
                 <div className="text-3xl font-display font-bold text-teal-600">{stat.value}</div>
                 <div className="text-sm text-muted-foreground">{stat.label}</div>
@@ -182,18 +151,10 @@ export default function HomePage() {
                 <span className="text-gradient-teal block">Math Education</span>
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-                Cognitive Math Online Class is dedicated to delivering high-quality mathematics education
-                that goes beyond rote learning. We believe every student can excel in math when taught
-                with the right approach.
+                {content.aboutIntro}
               </p>
               <ul className="space-y-3">
-                {[
-                  'Focus on conceptual understanding over memorization',
-                  'Personalized attention for each student',
-                  'Special support for slow learners',
-                  'Regular assessments and detailed feedback',
-                  'Parent communication and progress updates',
-                ].map((point) => (
+                {content.aboutBullets.map((point) => (
                   <li key={point} className="flex items-start gap-3">
                     <CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" />
                     <span className="text-foreground/80">{point}</span>
@@ -238,29 +199,28 @@ export default function HomePage() {
                     <div className="w-24 h-24 rounded-full bg-white/20 flex items-center justify-center mb-4">
                       <GraduationCap className="w-12 h-12 text-white" />
                     </div>
-                    <h3 className="font-display font-bold text-xl">Math Teacher</h3>
-                    <p className="text-teal-100 text-sm mt-1">Founder & Lead Educator</p>
+                    <h3 className="font-display font-bold text-xl">{content.teacherName}</h3>
+                    <p className="text-teal-100 text-sm mt-1">{content.teacherTitle}</p>
                     <div className="flex gap-1 mt-3">
-                      {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />)}
+                      {[1, 2, 3, 4, 5].map((i) => (
+                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
                     </div>
                   </div>
                   <div className="p-8 flex-1">
                     <h4 className="font-semibold text-foreground text-lg mb-4">Qualifications & Expertise</h4>
                     <div className="space-y-3">
-                      {[
-                        { icon: Award, text: 'B.Sc. / B.Ed. in Mathematics' },
-                        { icon: BookOpen, text: 'Expert in CBSE, ICSE & State Board curriculum' },
-                        { icon: Users, text: '10+ years of teaching experience' },
-                        { icon: Target, text: 'Specialization in Olympiad preparation' },
-                        { icon: Brain, text: 'Cognitive learning methodology expert' },
-                      ].map(({ icon: Icon, text }) => (
-                        <div key={text} className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center flex-shrink-0">
-                            <Icon className="w-4 h-4 text-teal-600" />
+                      {content.teacherQualifications.map((text, idx) => {
+                        const Icon = qualificationIcons[idx % qualificationIcons.length];
+                        return (
+                          <div key={text} className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center flex-shrink-0">
+                              <Icon className="w-4 h-4 text-teal-600" />
+                            </div>
+                            <span className="text-foreground/80 text-sm">{text}</span>
                           </div>
-                          <span className="text-foreground/80 text-sm">{text}</span>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -308,8 +268,8 @@ export default function HomePage() {
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {courses.map((course) => (
-              <Card key={course.subject} className="card-hover border-border shadow-card bg-white">
+            {content.courses.map((course) => (
+              <Card key={`${course.grade}-${course.subject}`} className="card-hover border-border shadow-card bg-white">
                 <CardContent className="p-5">
                   <div className="flex items-start gap-4">
                     <div className="text-3xl">{course.icon}</div>
@@ -343,12 +303,12 @@ export default function HomePage() {
             </h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t) => (
+            {content.testimonials.map((t) => (
               <Card key={t.name} className="card-hover border-border shadow-card">
                 <CardContent className="p-6">
                   <div className="flex gap-1 mb-4">
                     {Array.from({ length: t.rating }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      <Star key={`${t.name}-star-${i}`} className="w-4 h-4 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
                   <p className="text-foreground/80 text-sm leading-relaxed mb-4 italic">"{t.text}"</p>
@@ -372,11 +332,10 @@ export default function HomePage() {
       <section className="py-16 bg-gradient-to-r from-teal-700 to-teal-600 text-white">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-            Ready to Excel in Mathematics?
+            {content.ctaHeading}
           </h2>
           <p className="text-teal-100 text-lg mb-8 max-w-2xl mx-auto">
-            Book a free 1-day demo class and experience our unique cognitive learning approach firsthand.
-            No commitment required!
+            {content.ctaParagraph}
           </p>
           <Link to="/demo">
             <Button size="lg" className="bg-amber-500 hover:bg-amber-600 text-white border-0 text-base px-10 py-6 rounded-xl shadow-lg">
@@ -386,6 +345,13 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* Edit Site link (subtle, footer area) */}
+      <div className="bg-background py-2 text-center">
+        <Link to="/site-editor" className="text-xs text-muted-foreground/40 hover:text-muted-foreground transition-colors">
+          Edit Site
+        </Link>
+      </div>
     </div>
   );
 }

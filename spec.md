@@ -1,30 +1,33 @@
 # Cognitive Math Online Class
 
 ## Current State
-- Full platform with Home, Courses, Demo Registration, Student Dashboard, Parent Dashboard, and Admin Dashboard.
-- Admin Dashboard has full CRUD: create/delete courses, schedule classes with Zoom links, upload worksheets, add test results, manage students/payments, review demo registrations.
-- No teacher-specific view exists; there is only admin (edit) and student/parent (limited personal) views.
+- Public HomePage at `/` with hero, features, courses, testimonials, CTA sections
+- Admin dashboard at `/admin/dashboard` (Internet Identity protected, role=admin)
+- Teacher, Student, Parent dashboards all protected by Internet Identity login
+- No way to edit the homepage content without code changes
 
 ## Requested Changes (Diff)
 
 ### Add
-- **TeacherDashboard page** (`/teacher/dashboard`): A read-only "second tier" view for the teacher. Displays all the same data the admin manages — courses (with timing, members count, amount, Zoom link), scheduled classes, worksheets, test results, students, payments — but with no create/edit/delete controls. Teacher can view and navigate but not modify anything.
-- **Route** `/teacher/dashboard` wired into App.tsx router.
-- **Nav link** in Layout that shows "Teacher View" link visible to admin users (so admin can preview what the teacher sees).
+- A new route `/site-editor` with a password login screen
+- Two hardcoded editor accounts: `editor1` / `editor2`, each with their own password (`editor1pass` / `editor2pass`). These are stored in frontend localStorage only -- no backend needed.
+- A "Site Editor Dashboard" accessible after login that lets the user edit key visible sections of the HomePage:
+  - Hero: headline text, subheadline/tagline, description paragraph, CTA button label
+  - Stats bar: 4 stat values and their labels
+  - About section: intro paragraph, bullet-point list items
+  - Teacher profile: name, title, qualifications list
+  - Courses grid: each course card (icon, grade, subject, boards)
+  - Testimonials: each testimonial (name, role, quote, rating)
+  - CTA section: heading and paragraph text
+- Edited content is saved to `localStorage` so it persists across refreshes
+- HomePage reads from the same `localStorage` keys (falling back to defaults if not set)
+- A "Preview" button in the editor that opens `/` in a new tab
+- A "Logout" button in the editor header
+- A link/button visible on the HomePage (subtle, at the very bottom footer) that goes to `/site-editor` -- labeled "Edit Site"
 
 ### Modify
-- `Layout.tsx`: Add a "Teacher View" nav link accessible to admins (so they can toggle between admin dashboard and teacher preview).
+- `HomePage.tsx`: Instead of using hardcoded strings, read section content from a shared `useSiteContent` hook that reads from localStorage (with defaults)
+- `App.tsx`: Add the `/site-editor` route
 
 ### Remove
-- Nothing removed.
-
-## Implementation Plan
-1. Create `src/frontend/src/pages/TeacherDashboard.tsx` — read-only page with tabs: Courses, Schedules, Materials, Test Results, Students. Uses existing query hooks. No mutation hooks. Protected with `requiredRole="admin"` (admin can view teacher preview) OR accessible to a future "teacher" role.
-2. Add `/teacher/dashboard` route in `App.tsx`.
-3. Add "Teacher View" link in `Layout.tsx` for admin users.
-
-## UX Notes
-- Teacher view should feel clean and read-only — no "Add", "Delete", "Upload" buttons.
-- Same teal visual language as the rest of the app.
-- Labeled clearly as "Teacher Preview" so admin knows this is the teacher's perspective.
-- Courses should show: name, grade, board, session type, timing, and ideally members count + amount if those fields exist.
+- Nothing removed

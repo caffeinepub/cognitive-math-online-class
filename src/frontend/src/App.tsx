@@ -8,6 +8,7 @@ import StudentDashboard from './pages/StudentDashboard';
 import ParentDashboard from './pages/ParentDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import TeacherDashboard from './pages/TeacherDashboard';
+import SiteEditorPage from './pages/SiteEditorPage';
 
 const rootRoute = createRootRoute({
   component: () => (
@@ -59,6 +60,12 @@ const teacherDashboardRoute = createRoute({
   component: TeacherDashboard,
 });
 
+const siteEditorRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/site-editor',
+  component: SiteEditorPage,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   coursesRoute,
@@ -67,6 +74,7 @@ const routeTree = rootRoute.addChildren([
   parentDashboardRoute,
   adminDashboardRoute,
   teacherDashboardRoute,
+  siteEditorRoute,
 ]);
 
 const router = createRouter({ routeTree });
