@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Teal primary */
+    --primary: 0.58 0.13 195;
+    --primary-foreground: 0.99 0 0;
+
+    /* Golden amber accent */
+    --amber: 0.78 0.16 75;
+    --amber-foreground: 0.15 0 0;
+
+    /* Backgrounds */
+    --background: 0.98 0.005 200;
+    --foreground: 0.15 0.02 240;
+
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.02 240;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.02 240;
+
+    --secondary: 0.94 0.02 195;
+    --secondary-foreground: 0.3 0.08 195;
+
+    --muted: 0.95 0.01 200;
+    --muted-foreground: 0.5 0.03 220;
+
+    --accent: 0.94 0.04 195;
+    --accent-foreground: 0.3 0.1 195;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.02 200;
+    --input: 0.88 0.02 200;
+    --ring: 0.58 0.13 195;
+
+    --chart-1: 0.58 0.13 195;
+    --chart-2: 0.78 0.16 75;
+    --chart-3: 0.65 0.15 160;
+    --chart-4: 0.7 0.18 50;
+    --chart-5: 0.55 0.12 250;
+
+    --sidebar: 0.96 0.01 200;
+    --sidebar-foreground: 0.15 0.02 240;
+    --sidebar-primary: 0.58 0.13 195;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0.03 195;
+    --sidebar-accent-foreground: 0.3 0.08 195;
+    --sidebar-border: 0.88 0.02 200;
+    --sidebar-ring: 0.58 0.13 195;
+  }
+
+  .dark {
+    --background: 0.12 0.02 220;
+    --foreground: 0.95 0.01 200;
+
+    --card: 0.16 0.02 220;
+    --card-foreground: 0.95 0.01 200;
+
+    --popover: 0.18 0.02 220;
+    --popover-foreground: 0.95 0.01 200;
+
+    --primary: 0.65 0.14 195;
+    --primary-foreground: 0.1 0.02 220;
+
+    --secondary: 0.22 0.03 220;
+    --secondary-foreground: 0.85 0.02 200;
+
+    --muted: 0.22 0.02 220;
+    --muted-foreground: 0.65 0.03 210;
+
+    --accent: 0.25 0.04 200;
+    --accent-foreground: 0.85 0.02 200;
+
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.205 0 0;
+
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.65 0.14 195;
+
+    --sidebar: 0.16 0.02 220;
+    --sidebar-foreground: 0.95 0.01 200;
+    --sidebar-primary: 0.65 0.14 195;
+    --sidebar-primary-foreground: 0.1 0.02 220;
+    --sidebar-accent: 0.22 0.03 220;
+    --sidebar-accent-foreground: 0.85 0.02 200;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.65 0.14 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-gradient-teal {
+    background: linear-gradient(135deg, oklch(0.58 0.13 195), oklch(0.65 0.14 170));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-teal-gradient {
+    background: linear-gradient(135deg, oklch(0.58 0.13 195), oklch(0.52 0.14 200));
+  }
+
+  .bg-amber-gradient {
+    background: linear-gradient(135deg, oklch(0.78 0.16 75), oklch(0.72 0.18 65));
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-md hover:-translate-y-0.5;
+  }
+}
